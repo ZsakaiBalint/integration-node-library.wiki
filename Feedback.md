@@ -60,8 +60,8 @@ linter issues.
 
 ### Project Setup and Configuration
 
-- Why is `uc-integration-api` listed under dependencies in package.json?
-- README files not adapted to TypeScript: instructions on how to use the TypeScript library are missing.   
+- Why is `uc-integration-api` listed under dependencies in package.json? ** *iss-3* **
+- README files not adapted to TypeScript: instructions on how to use the TypeScript library are missing. ** *iss-4* **
   For example in the referenced Global Cache integration: https://github.com/unfoldedcircle/integration-globalcache
     - README.md
         - How can the converted TypeScript library be used in a Node.js project which also uses TypeScript?
@@ -71,7 +71,7 @@ linter issues.
             - Or is it required to separate the TS information from the JavaScript files?
     - examples/README.md
         - How can the examples be run?
-- ES module target is set to ES6, which is a safe default but rather old.
+- ES module target is set to ES6, which is a safe default but rather old. ** *iss-5* **
     - Can we use newer versions like es2022 or are there any drawbacks?
     - Target runtime is specified in package.json: node >=16.18.0
 
@@ -83,14 +83,14 @@ Notes:
 ### Source Code
 
 - Question about JSDoc with TypeScript:
-    - Are type definitions in JSDoc still required or recommended with TypeScript? 
+    - Are type definitions in JSDoc still required or recommended with TypeScript? ** *iss-6* **
 It seems redundant and will most likely get out of sync fast.
-- https://github.com/ZsakaiBalint/integration-node-library/blob/tinkering/lib/entities/entity.ts
+- https://github.com/ZsakaiBalint/integration-node-library/blob/tinkering/lib/entities/entity.ts ** *iss-7* **
     - Most assert statements with typeof tests are no longer required with TypeScript.  
       E.g. https://github.com/ZsakaiBalint/integration-node-library/blob/7a95faa91efef5630752f560ecd552b762b53e8c/lib/entities/entity.ts#L73
     - Commented out code blocks must either have a description why they are commented out (only for good reasons) or better just removed.
 https://github.com/ZsakaiBalint/integration-node-library/blob/7a95faa91efef5630752f560ecd552b762b53e8c/lib/entities/entity.ts#L85-L91
-- lib/entities/media_player.ts
+- lib/entities/media_player.ts ** *iss-8* **
     - attributes has invalid type definition!
 https://github.com/ZsakaiBalint/integration-node-library/blob/7a95faa91efef5630752f560ecd552b762b53e8c/lib/entities/media_player.ts#L205
 Entity attributes are not a string -> string map / record. Only the key is a string and the value can be number, string, boolean, array, …
@@ -101,10 +101,10 @@ https://github.com/ZsakaiBalint/integration-node-library/commit/005fd91ccdaa1c66
         - volume was defined as a number, but was changed into a string!
     - In climate.ts, cover.ts, light.ts, remote.ts, sensor.ts, switch.ts this was done correctly with
       "attributes?: Map<string, any> | Record<string, any>;"
-- lib/entities/remote.ts / ui.ts
+- lib/entities/remote.ts / ui.ts ** *iss-9* **
     - Most assert statements with typeof tests are no longer required with TypeScript.  
       E.g. https://github.com/ZsakaiBalint/integration-node-library/blob/7a95faa91efef5630752f560ecd552b762b53e8c/lib/entities/remote.ts#L85-L93
-- Example examples/simulated-light/light.ts doesn't work
+- Example examples/simulated-light/light.ts doesn't work ** *iss-10* **
     - tsc light.js fails
-- Not using defined source code format defined with prettier. See `npm run format` above.
+- Not using defined source code format defined with prettier. See `npm run format` above. ** *iss-11* **
     - For example: double quotes must be used
