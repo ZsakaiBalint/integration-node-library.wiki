@@ -31,12 +31,12 @@ High level tests if the defined scripts in package.json are working:
 
 - `npm run build` works, no warnings or errors
 - `npm run test` works
-- `npm run format` to format all source files with `prettier` is partially working:
+- `npm run format` to format all source files with `prettier` is partially working: ** *iss-1* **
     - The format script in package.js was adapted for .ts files
     - `index.ts` file project file is missing!
     - Checked-in files were not formatted. Running `npm run format` changed 24 files
     - Note: GitHub actions in forked repository are not active. This would have generated a build error at code check-in.
-- `npm run lint` linting checks with prettier (if all source files are formatted) and eslint:
+- `npm run lint` linting checks with prettier (if all source files are formatted) and eslint: ** *iss-2* **
     - The lint script in package.js was adapted for .ts files
     - `index.ts` file in project root is missing!
     - Running `npm run lint` results in numerous errors.
