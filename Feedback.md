@@ -1,5 +1,3 @@
-# Feedback
-
 Feedback of the `tinkering` branch of <https://github.com/ZsakaiBalint/integration-node-library>,
 commit hash 7a95faa91efef5630752f560ecd552b762b53e8c.
 
